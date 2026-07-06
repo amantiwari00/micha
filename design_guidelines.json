@@ -1,0 +1,132 @@
+{
+  "app_name": "MichaCare",
+  "personality": "6 Glass / Luxe (Light variant) fused with 3 Editorial structure",
+  "personality_one_liner": "A cinematic, timeless auth experience that feels like opening a luxury skincare product, blending frosted glass with warm gold accents and elegant serif typography.",
+  "color": {
+    "surface": "#faf8f5",
+    "onSurface": "#2c2c2c",
+    "surfaceSecondary": "#ffffff",
+    "onSurfaceSecondary": "#2c2c2c",
+    "surfaceTertiary": "#f0eee9",
+    "onSurfaceTertiary": "#6b6b6b",
+    "surfaceInverse": "#2c2c2c",
+    "onSurfaceInverse": "#faf8f5",
+    "brand": "#d4a574",
+    "brandPrimary": "#d4a574",
+    "onBrandPrimary": "#ffffff",
+    "brandSecondary": "#b8895a",
+    "onBrandSecondary": "#ffffff",
+    "brandTertiary": "#e8c98a",
+    "onBrandTertiary": "#2c2c2c",
+    "success": "#7a9c78",
+    "onSuccess": "#ffffff",
+    "warning": "#d4a574",
+    "onWarning": "#2c2c2c",
+    "error": "#b85a5a",
+    "onError": "#ffffff",
+    "info": "#8a96a3",
+    "onInfo": "#ffffff",
+    "border": "#e8c98a",
+    "borderStrong": "#d4a574",
+    "divider": "#e6e0d5"
+  },
+  "typography": {
+    "displayFontFamily": "Cormorant Garamond",
+    "textFontFamily": "Montserrat",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous, breathable vertical spacing. Use md/lg between form fields, 2xl above primary CTAs.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "stack_only",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use expo-blur (BlurView) for the main authentication card.",
+      "Add a white translucent tint (rgba(255,255,255,0.4)) underneath or alongside the BlurView to ensure high-contrast readability for text.",
+      "Keep the background behind the glass dynamic (animated orbs) to make the frosted effect visible."
+    ],
+    "dont's": [
+      "Do not blur individual text inputs; keep inputs as solid surfaceTertiary for usability.",
+      "Do not use heavy drop shadows on glass surfaces.",
+      "Do not make the glass layer too transparent, which would ruin text contrast."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-blur",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Auth",
+      "purpose": "A unified screen housing both Login and Signup forms inside a central glassmorphic card.",
+      "states": {
+        "loading": "Subtle gold shimmer over the form or a centered minimalist spinner.",
+        "empty": "N/A",
+        "error": "Inline animated validation errors under inputs in #b85a5a."
+      },
+      "layout": "Z-Index 0: Full-screen cream surface (#faf8f5) with floating animated gold orbs (built with react-native-reanimated). Z-Index 1: A prominent centered glassmorphic card (BlurView + tint). Inside the card: Top segmented control to toggle Login/Signup with a 0.5s crossfade wrapper. Content: Minimalist text inputs (surfaceTertiary background, no border, text-2 placeholders), password visibility toggle, gold gradient or solid brandPrimary submit button. Bottom: Social login (Google, Apple) as bordered pill buttons."
+    },
+    {
+      "name": "Home",
+      "purpose": "Welcome screen after successful authentication, celebrating the user's entry.",
+      "states": {
+        "loading": "Spinner",
+        "empty": "N/A",
+        "error": "Retry connection button"
+      },
+      "layout": "Full-bleed imagery of luxury skincare texture with a vertical gradient scrim (transparent to surface). Large Cormorant Garamond welcome text."
+    }
+  ],
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1728994062543-74a1dc2c9392?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBza2luY2FyZSUyMHRleHR1cmUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4MjA0MzM1NXww&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1673245886359-c7c3f7d2e752?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGZsb2F0aW5nJTIwZ29sZCUyMG9yYnMlMjBsdXh1cnklMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4MzM0MTM4N3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Luxury skincare cream texture and abstract floating gold orbs"
+    },
+    "brand_logo": {
+      "url": "https://images.unsplash.com/photo-1608068811588-3a67006b7489?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBza2luY2FyZSUyMHRleHR1cmUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4MjA0MzM1NXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Placeholder visual for Micha brand"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Load 'Cormorant Garamond' and 'Montserrat' fonts using Expo Font (Google Fonts CDN equivalent) and ensure text elements apply them correctly. Keep font weights at 400 or 500 max.",
+    "Implement the animated floating gold orbs background using `react-native-reanimated`. Create 5-8 orb elements of varying sizes and opacity, moving in slow, randomized, continuous loops behind the main UI.",
+    "Use `expo-blur` (BlurView) for the main authentication card. Ensure it has a semi-transparent white base (e.g., backgroundColor: 'rgba(255, 255, 255, 0.4)') so that the dark text (#2c2c2c) has guaranteed AAA readability over the moving orbs.",
+    "Build a custom tab switcher (Login <-> Signup) inside the glass card. Use Reanimated to handle a smooth 0.5s crossfade between the two form states.",
+    "For the Signup form, include a simple visual password strength meter (e.g., 3 pill segments that light up in warning/success colors based on length).",
+    "Style the main submit button with the `brand` color (#d4a574) and add a subtle shimmer/sweep micro-animation on mount.",
+    "Inputs should have a `surfaceTertiary` (#f0eee9) background with no borders, soft `sm` radius, and display inline animated validation errors in `error` (#b85a5a) color if submitted empty.",
+    "Social Login buttons (Google/Apple) should be pill-shaped, bordered, with center-aligned icons and text.",
+    "Use the provided image URLs as fallback backgrounds or for the Welcome screen hero image."
+  ]
+}
